@@ -1,0 +1,56 @@
+================================================================================
+INICIANDO ATIVIDADE PRÁTICA 2 - RDDs: LOG PARSING, REDUCEBYKEY E JOIN
+================================================================================
+
+[PASSO 1] Lendo e parseando o log grande com sc.textFile()...
+
+[PASSO 2] Contando eventos por tipo com map() e reduceByKey()...
+
+--- CONTAGEM DE EVENTOS POR TIPO (LOG INTEIRO) ---
+TIPO DE EVENTO            | QUANTIDADE
+----------------------------------------
+PAGAMENTO_APROVADO        | 139       
+ENTREGUE                  | 133       
+ENVIADO                   | 125       
+CANCELADO                 | 99        
+PEDIDO_CRIADO             | 95        
+ESTOQUE_INSUFICIENTE      | 89        
+TIMEOUT_GATEWAY           | 43        
+FALHA_PAGAMENTO           | 39        
+ERRO_CONEXAO              | 38        
+
+[PASSO 3] Filtrando apenas o nível WARN...
+-> Total de registros no nível WARN: 188
+
+[PASSO 4] Cruzando os warnings com pedidos_grande.csv...
+
+--- CONTAGEM DE WARNINGS POR PRODUTO_ID ---
+PRODUTO ID      | TOTAL DE WARNINGS   
+----------------------------------------
+PROD-03         | 30                  
+PROD-05         | 20                  
+PROD-08         | 17                  
+PROD-09         | 13                  
+PROD-14         | 13                  
+PROD-11         | 13                  
+PROD-10         | 10                  
+PROD-12         | 9                   
+PROD-15         | 9                   
+PROD-13         | 9                   
+PROD-02         | 8                   
+PROD-07         | 8                   
+PROD-04         | 7                   
+PROD-06         | 6                   
+PROD-01         | 5                   
+
+********************************************************************************
+🔥 PRODUTO MAIS PROBLEMÁTICO (MAIOR ACÚMULO DE WARNINGS): PROD-03 (30 warnings)
+********************************************************************************
+
+================================================================================
+EVIDÊNCIA E CLASSIFICAÇÃO DE TRANSFORMAÇÕES X AÇÕES (ATIVIDADE 2):
+================================================================================
+No meu código, as chamadas .textFile(), .map(), .filter(), .reduceByKey() e .join() são TRANSFORMAÇÕES (lazy, constroem o plano de execução no RDD sem processar os dados); enquanto as chamadas .collect() e .count() são AÇÕES (eager, que disparam efetivamente a execução dos Jobs/Stages do Spark no cluster).
+================================================================================
+
+SparkSession finalizada com sucesso.

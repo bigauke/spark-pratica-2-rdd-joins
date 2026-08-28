@@ -1,0 +1,10 @@
+services:
+  spark-pratica-2:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: spark_pratica_2
+    volumes:
+      - .:/app
+    working_dir: /app
+    command: python /app/atividade_2_rdds_join.py
